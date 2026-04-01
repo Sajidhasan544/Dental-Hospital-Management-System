@@ -58,6 +58,7 @@ export async function POST(request) {
     return Response.json({
       success: true,
       message: 'Login successful',
+      token,
       user: {
         id: user._id,
         _id:user._id,

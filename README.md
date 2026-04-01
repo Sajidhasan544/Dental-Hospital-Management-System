@@ -1,8 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
 ## Getting Started
 
-First, run the development server:
+Install dependencies and run the development server:
 
 ```bash
 npm run dev
@@ -13,6 +11,19 @@ pnpm dev
 # or
 bun dev
 ```
+
+Create a `.env.local` file from `.env.example` before running locally:
+
+```bash
+cp .env.example .env.local
+```
+
+Required environment variables:
+
+- `MONGODB_URI`
+- `NEXTAUTH_URL`
+- `NEXTAUTH_SECRET`
+- `JWT_SECRET`
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
@@ -31,6 +42,21 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project is ready to deploy as a standard Next.js app on Vercel.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set these environment variables in your Vercel project before the first production build:
+
+- `MONGODB_URI`
+- `NEXTAUTH_URL`
+- `NEXTAUTH_SECRET`
+- `JWT_SECRET`
+
+Recommended values:
+
+- `NEXTAUTH_URL`: your production domain, for example `https://your-project.vercel.app`
+- `NEXTAUTH_SECRET`: a long random secret
+- `JWT_SECRET`: a long random secret
+
+Build command: `npm run build`
+
+Output setting: leave Vercel on the default Next.js preset.
